@@ -15,7 +15,7 @@ const NAV_LINKS = [
 
 const SOCIAL = [
   { Icon: Facebook, href: 'https://facebook.com', label: 'Facebook' },
-  { Icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
+  { Icon: Instagram, href: 'https://www.instagram.com/ninedragonsmartialarts/', label: 'Instagram' },
   { Icon: Youtube, href: 'https://youtube.com', label: 'YouTube' },
 ]
 
