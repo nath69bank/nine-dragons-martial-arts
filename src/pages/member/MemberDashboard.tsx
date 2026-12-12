@@ -43,13 +43,14 @@ export default function MemberDashboard() {
     <div className="p-6 lg:p-10 max-w-5xl">
       {/* Welcome */}
       <div className="mb-8">
+        <span className="portal-kicker mb-2">Members Portal</span>
         <h1 className="text-2xl font-bold text-foreground">
           Welcome back, {profile?.full_name?.split(' ')[0] || 'Warrior'}
         </h1>
         {profile?.belt && (
           <div className="mt-2 flex items-center gap-2">
             <span className="w-4 h-4 rounded-full border border-white/20"
-                  style={{ background: profile.belt.color_hex }} />
+                  style={{ background: profile.belt.color_hex, boxShadow: `0 0 10px ${profile.belt.color_hex}55` }} />
             <span className="text-foreground/60 text-sm">{profile.belt.name} Belt</span>
           </div>
         )}
@@ -65,7 +66,7 @@ export default function MemberDashboard() {
           <Link
             key={to}
             to={to}
-            className="flex items-center gap-4 p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/30 transition-colors group"
+            className="portal-card flex items-center gap-4 p-5 rounded-2xl group"
           >
             <div className="p-2.5 rounded-lg bg-gold/10 text-gold">
               <Icon size={20} />
@@ -85,7 +86,7 @@ export default function MemberDashboard() {
           <h2 className="text-lg font-semibold text-foreground mb-4">Your Grading History</h2>
           <div className="space-y-3">
             {gradings.map(g => (
-              <div key={g.id} className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+              <div key={g.id} className="portal-card flex items-center gap-4 p-4 rounded-xl">
                 <Award size={18} className="text-gold flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-foreground">

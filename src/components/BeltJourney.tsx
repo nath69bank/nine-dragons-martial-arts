@@ -140,6 +140,7 @@ const BELTS: BeltEntry[] = [
 export default function BeltJourney() {
   return (
     <div className="p-6 lg:p-10 max-w-3xl">
+      <span className="portal-kicker mb-2">Members Portal</span>
       <h1 className="text-2xl font-bold text-foreground mb-2">Belt Progression</h1>
       <p className="text-foreground/50 text-sm mb-10 leading-relaxed max-w-lg">
         Every belt in the Nine Dragons system carries meaning. This is your full journey — from White to Black and beyond.
@@ -152,10 +153,8 @@ export default function BeltJourney() {
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.35, delay: i * 0.04 }}
-            className={`flex items-start gap-5 p-5 rounded-2xl border transition-colors
-              ${belt.isDan && belt.danLabel === '1st'
-                ? 'bg-gold/5 border-gold/25'
-                : 'bg-white/[0.03] border-white/[0.07]'}`}
+            className={`portal-card flex items-start gap-5 p-5 rounded-2xl
+              ${belt.isDan && belt.danLabel === '1st' ? 'bg-gold/5 border-gold/25' : ''}`}
           >
             {/* Belt visual */}
             <div className="flex-shrink-0 pt-0.5">
@@ -212,13 +211,17 @@ export default function BeltJourney() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.6 }}
-        className="mt-8 p-7 rounded-2xl border border-gold/30 bg-gold/5 text-center"
+        className="relative mt-8 p-7 rounded-2xl border border-gold/30 bg-gold/5 text-center overflow-hidden"
         style={{ boxShadow: '0 0 50px rgba(201,161,74,0.07)' }}
       >
-        <div className="w-14 h-14 rounded-full border-2 border-gold/50 bg-gold/10 flex items-center justify-center mx-auto mb-4"
-             style={{ boxShadow: '0 0 30px rgba(201,161,74,0.2)' }}>
+        <div className="absolute inset-0 dragon-scales opacity-30 pointer-events-none" />
+        <motion.div
+          className="relative z-10 w-14 h-14 rounded-full border-2 border-gold/50 bg-gold/10 flex items-center justify-center mx-auto mb-4"
+          animate={{ boxShadow: ['0 0 30px rgba(201,161,74,0.2)', '0 0 46px rgba(201,161,74,0.4)', '0 0 30px rgba(201,161,74,0.2)'] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        >
           <span className="text-[10px] font-bold text-gold tracking-widest uppercase">Medal</span>
-        </div>
+        </motion.div>
         <h3 className="text-lg font-bold text-gold mb-2">The Nine Dragons Medallion</h3>
         <p className="text-foreground/55 text-sm leading-relaxed max-w-sm mx-auto">
           Students who complete every belt in the Nine Dragons system receive the club medallion — a permanent mark of dedication, discipline, and the Kaizendo spirit of never-ending improvement.

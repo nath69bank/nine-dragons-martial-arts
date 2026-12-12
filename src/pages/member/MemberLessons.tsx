@@ -21,6 +21,7 @@ export default function MemberLessons() {
 
   return (
     <div className="p-6 lg:p-10 max-w-5xl">
+      <span className="portal-kicker mb-2">Members Portal</span>
       <h1 className="text-2xl font-bold text-foreground mb-6">Lessons</h1>
 
       {lessons.length === 0 && (
@@ -54,7 +55,7 @@ export default function MemberLessons() {
             <button
               key={lesson.id}
               onClick={() => setSelected(lesson)}
-              className="text-left p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/30 transition-colors group"
+              className="portal-card text-left p-5 rounded-2xl group"
             >
               <div className="flex items-start gap-4">
                 <div className="p-2.5 rounded-lg bg-gold/10 text-gold flex-shrink-0">

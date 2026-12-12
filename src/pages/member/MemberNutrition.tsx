@@ -25,6 +25,7 @@ export default function MemberNutrition() {
 
   return (
     <div className="p-6 lg:p-10 max-w-5xl">
+      <span className="portal-kicker mb-2">Members Portal</span>
       <h1 className="text-2xl font-bold text-foreground mb-6">Diet & Nutrition</h1>
 
       {selected ? (
@@ -46,7 +47,7 @@ export default function MemberNutrition() {
                   key={cat}
                   onClick={() => setCategory(cat)}
                   className={`px-3 py-1 rounded-full text-sm transition-colors capitalize
-                    ${category === cat ? 'bg-gold text-background' : 'bg-white/5 text-foreground/60 hover:bg-white/10'}`}
+                    ${category === cat ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20' : 'liquid-glass text-foreground/60 hover:text-foreground'}`}
                 >
                   {cat}
                 </button>
@@ -61,7 +62,7 @@ export default function MemberNutrition() {
               <button
                 key={guide.id}
                 onClick={() => setSelected(guide)}
-                className="text-left p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/30 transition-colors group"
+                className="portal-card text-left p-5 rounded-2xl group"
               >
                 <div className="flex items-start gap-4">
                   <div className="p-2.5 rounded-lg bg-gold/10 text-gold flex-shrink-0">

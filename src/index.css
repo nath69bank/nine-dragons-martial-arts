@@ -209,6 +209,83 @@
       0 24px 60px rgba(0, 0, 0, 0.5);
     transform: translateY(-7px);
   }
+
+  /* ── Portal card — quieter sibling of gold-card for dense dashboard
+         lists (members/admin area). Same family, no lift, no heavy glow. ── */
+  .portal-card {
+    background: hsl(var(--card) / 0.5);
+    border: 1px solid hsl(var(--border));
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .portal-card:hover {
+    border-color: hsl(var(--gold) / 0.35);
+    background: hsl(var(--card) / 0.8);
+  }
+
+  /* ── Portal input — form fields in login / member / admin ── */
+  .portal-input {
+    background: hsl(var(--card) / 0.6);
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .portal-input::placeholder {
+    color: hsl(var(--foreground) / 0.3);
+  }
+
+  .portal-input:focus {
+    outline: none;
+    border-color: hsl(var(--gold) / 0.55);
+    background: hsl(var(--card) / 0.9);
+  }
+
+  /* ── Portal sidebar — the member/admin aside rail ── */
+  .portal-sidebar {
+    background: linear-gradient(180deg, hsl(222, 60%, 4%) 0%, hsl(222, 65%, 2%) 100%);
+    border-color: hsl(var(--border));
+    position: relative;
+  }
+
+  .portal-sidebar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    pointer-events: none;
+  }
+
+  /* ── Portal nav link — active state echoes the public nav's gold pill ── */
+  .portal-nav-link {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid transparent;
+  }
+
+  .portal-nav-link.active {
+    background: hsl(var(--gold) / 0.08);
+    border-color: hsl(var(--gold) / 0.3);
+    color: hsl(var(--gold));
+  }
+
+  /* ── Small gold kicker rule used above portal page titles ── */
+  .portal-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: hsl(var(--gold) / 0.65);
+  }
+
+  .portal-kicker::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: linear-gradient(to right, hsl(var(--gold) / 0.6), transparent);
+  }
 }
 
 @keyframes shimmer {

@@ -82,9 +82,12 @@ export default function AdminBelts() {
   return (
     <div className="p-6 lg:p-10 max-w-3xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Belt Levels</h1>
+        <div>
+          <span className="portal-kicker mb-2">Admin Panel</span>
+          <h1 className="text-2xl font-bold text-foreground">Belt Levels</h1>
+        </div>
         <button onClick={() => setShowAdd(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-background text-sm font-semibold hover:bg-gold/90">
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
           <Plus size={15} /> Add Belt
         </button>
       </div>
@@ -92,25 +95,26 @@ export default function AdminBelts() {
       {/* Add modal */}
       {showAdd && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-[hsl(220,65%,5%)] border border-white/10 rounded-2xl p-6 w-full max-w-sm">
-            <h2 className="text-lg font-bold text-foreground mb-4">New Belt</h2>
-            <div className="space-y-3">
+          <div className="relative bg-[hsl(220,65%,5%)] border border-gold/20 rounded-2xl p-6 w-full max-w-sm overflow-hidden">
+            <div className="absolute inset-0 dragon-scales opacity-20 pointer-events-none" />
+            <h2 className="relative text-lg font-bold text-foreground mb-4">New Belt</h2>
+            <div className="relative space-y-3">
               <input value={fresh.name ?? ''} onChange={e => setFresh({ ...fresh, name: e.target.value })} placeholder="Belt name (e.g. Orange)"
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                className="portal-input w-full rounded-lg px-4 py-2" />
               <div className="flex gap-3 items-center">
                 <label className="text-sm text-foreground/50">Colour</label>
                 <input type="color" value={fresh.color_hex ?? '#ffffff'} onChange={e => setFresh({ ...fresh, color_hex: e.target.value })}
                   className="h-8 w-16 rounded cursor-pointer bg-transparent" />
               </div>
               <input type="number" value={fresh.order_index ?? ''} onChange={e => setFresh({ ...fresh, order_index: Number(e.target.value) })} placeholder="Order (1 = first)"
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                className="portal-input w-full rounded-lg px-4 py-2" />
               <textarea value={fresh.requirements ?? ''} onChange={e => setFresh({ ...fresh, requirements: e.target.value })} placeholder="Grading requirements…" rows={3}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50 resize-none" />
+                className="portal-input w-full rounded-lg px-4 py-2 resize-none" />
             </div>
-            <div className="flex gap-3 mt-5">
+            <div className="relative flex gap-3 mt-5">
               <button onClick={() => setShowAdd(false)} className="flex-1 py-2 rounded-lg border border-white/10 text-sm text-foreground/60">Cancel</button>
               <button onClick={addBelt} disabled={saving || !fresh.name}
-                className="flex-1 py-2 rounded-lg bg-gold text-background text-sm font-semibold disabled:opacity-50">
+                className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
                 {saving ? 'Saving…' : 'Add Belt'}
               </button>
             </div>
@@ -120,19 +124,19 @@ export default function AdminBelts() {
 
       <div className="space-y-3">
         {belts.map(belt => (
-          <div key={belt.id} className="rounded-xl border border-white/10 bg-white/5 overflow-hidden">
+          <div key={belt.id} className="portal-card rounded-xl overflow-hidden">
             {editing?.id === belt.id ? (
               <div className="p-5 space-y-3">
                 <div className="flex gap-3">
                   <input value={editing.name} onChange={e => setEditing({ ...editing, name: e.target.value })}
-                    className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                    className="portal-input flex-1 rounded-lg px-3 py-2 text-sm" />
                   <input type="color" value={editing.color_hex} onChange={e => setEditing({ ...editing, color_hex: e.target.value })}
                     className="h-9 w-14 rounded cursor-pointer bg-transparent" />
                   <input type="number" value={editing.order_index} onChange={e => setEditing({ ...editing, order_index: Number(e.target.value) })}
-                    className="w-16 bg-white/5 border border-white/10 rounded-lg px-2 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                    className="portal-input w-16 rounded-lg px-2 py-2 text-sm" />
                 </div>
                 <textarea value={editing.requirements ?? ''} onChange={e => setEditing({ ...editing, requirements: e.target.value })} placeholder="Requirements…" rows={3}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50 resize-none" />
+                  className="portal-input w-full rounded-lg px-3 py-2 text-sm resize-none" />
 
                 {/* Tags */}
                 <div>
@@ -148,7 +152,7 @@ export default function AdminBelts() {
                   <div className="flex gap-2">
                     <input value={newTag} onChange={e => setNewTag(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTag(belt.id, newTag) } }}
                       placeholder="Add tag…"
-                      className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                      className="portal-input flex-1 rounded-lg px-3 py-1.5 text-sm" />
                     <button onClick={() => addTag(belt.id, newTag)} className="px-3 py-1.5 rounded-lg bg-white/10 text-foreground/60 hover:bg-white/20 text-sm">
                       <Tag size={14} />
                     </button>

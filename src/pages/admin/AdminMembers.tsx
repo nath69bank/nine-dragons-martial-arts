@@ -113,10 +113,13 @@ export default function AdminMembers() {
   return (
     <div className="p-6 lg:p-10 max-w-5xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Members</h1>
+        <div>
+          <span className="portal-kicker mb-2">Admin Panel</span>
+          <h1 className="text-2xl font-bold text-foreground">Members</h1>
+        </div>
         <button
           onClick={() => setShowAdd(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-background text-sm font-semibold hover:bg-gold/90 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
         >
           <UserPlus size={15} /> Invite Member
         </button>
@@ -170,7 +173,7 @@ export default function AdminMembers() {
             key={s}
             onClick={() => setFilter(s)}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors ${
-              filter === s ? 'bg-gold text-background' : 'bg-white/5 text-foreground/50 hover:bg-white/10'
+              filter === s ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20' : 'liquid-glass text-foreground/50 hover:text-foreground'
             }`}
           >
             {s} ({statusCounts[s]})
@@ -181,25 +184,26 @@ export default function AdminMembers() {
       {/* Invite member modal */}
       {showAdd && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-[hsl(220,65%,5%)] border border-white/10 rounded-2xl p-6 w-full max-w-sm">
-            <h2 className="text-lg font-bold text-foreground mb-1">Invite New Member</h2>
-            <p className="text-xs text-foreground/40 mb-5">An email invite will be sent. They set their own password.</p>
-            {error && <div className="mb-3 p-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs">{error}</div>}
-            <div className="space-y-3">
+          <div className="relative bg-[hsl(220,65%,5%)] border border-gold/20 rounded-2xl p-6 w-full max-w-sm overflow-hidden">
+            <div className="absolute inset-0 dragon-scales opacity-20 pointer-events-none" />
+            <h2 className="relative text-lg font-bold text-foreground mb-1">Invite New Member</h2>
+            <p className="relative text-xs text-foreground/40 mb-5">An email invite will be sent. They set their own password.</p>
+            {error && <div className="relative mb-3 p-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs">{error}</div>}
+            <div className="relative space-y-3">
               <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Full name"
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                className="portal-input w-full rounded-lg px-4 py-2" />
               <input value={newEmail} onChange={e => setNewEmail(e.target.value)} placeholder="Email address" type="email"
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+                className="portal-input w-full rounded-lg px-4 py-2" />
               <select value={newBelt} onChange={e => setNewBelt(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-foreground text-sm focus:outline-none focus:border-gold/50">
+                className="portal-input w-full rounded-lg px-4 py-2">
                 <option value="">No belt assigned yet</option>
                 {belts.map(b => <option key={b.id} value={b.id}>{b.name} Belt</option>)}
               </select>
             </div>
-            <div className="flex gap-3 mt-5">
+            <div className="relative flex gap-3 mt-5">
               <button onClick={() => { setShowAdd(false); setError('') }} className="flex-1 py-2 rounded-lg border border-white/10 text-sm text-foreground/60 hover:bg-white/5">Cancel</button>
               <button onClick={inviteMember} disabled={saving || !newEmail}
-                className="flex-1 py-2 rounded-lg bg-gold text-background text-sm font-semibold hover:bg-gold/90 disabled:opacity-50">
+                className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
                 {saving ? 'Sending…' : 'Send Invite'}
               </button>
             </div>
@@ -211,7 +215,7 @@ export default function AdminMembers() {
       {filtered.length === 0 ? (
         <p className="text-foreground/40 text-sm py-4">No members in this category.</p>
       ) : (
-        <div className="rounded-2xl border border-white/10 overflow-hidden">
+        <div className="portal-card rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-white/5 text-foreground/40 text-xs uppercase tracking-wider">
               <tr>
@@ -229,21 +233,21 @@ export default function AdminMembers() {
                     <>
                       <td className="px-4 py-2">
                         <input value={editing.full_name ?? ''} onChange={e => setEditing({ ...editing, full_name: e.target.value })}
-                          className="bg-white/5 border border-white/10 rounded px-2 py-1 text-foreground text-sm w-full focus:outline-none focus:border-gold/50" />
+                          className="portal-input rounded px-2 py-1 text-sm w-full" />
                         <input value={editing.notes ?? ''} onChange={e => setEditing({ ...editing, notes: e.target.value })}
                           placeholder="Notes…"
-                          className="mt-1 bg-white/5 border border-white/10 rounded px-2 py-1 text-foreground text-xs w-full focus:outline-none focus:border-gold/50" />
+                          className="portal-input mt-1 rounded px-2 py-1 text-xs w-full" />
                       </td>
                       <td className="px-4 py-2 hidden md:table-cell">
                         <select value={editing.belt_id ?? ''} onChange={e => setEditing({ ...editing, belt_id: e.target.value || null })}
-                          className="bg-white/5 border border-white/10 rounded px-2 py-1 text-foreground text-sm focus:outline-none focus:border-gold/50">
+                          className="portal-input rounded px-2 py-1 text-sm">
                           <option value="">None</option>
                           {belts.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
                         </select>
                       </td>
                       <td className="px-4 py-2 hidden lg:table-cell">
                         <select value={editing.status} onChange={e => setEditing({ ...editing, status: e.target.value as Profile['status'] })}
-                          className="bg-white/5 border border-white/10 rounded px-2 py-1 text-foreground text-sm focus:outline-none focus:border-gold/50">
+                          className="portal-input rounded px-2 py-1 text-sm">
                           <option value="active">Active</option>
                           <option value="inactive">Inactive</option>
                           <option value="pending">Pending</option>

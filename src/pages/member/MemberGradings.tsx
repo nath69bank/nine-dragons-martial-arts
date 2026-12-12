@@ -35,6 +35,7 @@ export default function MemberGradings() {
 
   return (
     <div className="p-6 lg:p-10 max-w-5xl">
+      <span className="portal-kicker mb-2">Members Portal</span>
       <h1 className="text-2xl font-bold text-foreground mb-8">Belt Gradings</h1>
 
       {/* Belt progression map */}
@@ -53,7 +54,7 @@ export default function MemberGradings() {
                                 'bg-transparent border-white/5 opacity-40'}`}
               >
                 <span className="w-5 h-5 rounded-full border border-white/20 flex-shrink-0"
-                      style={{ background: belt.color_hex }} />
+                      style={{ background: belt.color_hex, boxShadow: current ? `0 0 10px ${belt.color_hex}66` : undefined }} />
                 <span className={`text-sm font-medium ${current ? 'text-gold' : 'text-foreground'}`}>
                   {belt.name} Belt
                 </span>
@@ -73,7 +74,7 @@ export default function MemberGradings() {
         ) : (
           <div className="space-y-3">
             {gradings.map(g => (
-              <div key={g.id} className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+              <div key={g.id} className="portal-card flex items-center gap-4 p-4 rounded-xl">
                 <Award size={18} className="text-gold flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-foreground font-medium">

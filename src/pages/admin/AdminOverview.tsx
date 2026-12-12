@@ -33,12 +33,13 @@ export default function AdminOverview() {
 
   return (
     <div className="p-6 lg:p-10 max-w-4xl">
+      <span className="portal-kicker mb-2">Admin Panel</span>
       <h1 className="text-2xl font-bold text-foreground mb-2">Admin Overview</h1>
       <p className="text-foreground/40 text-sm mb-8">Manage members, belts, and content from here.</p>
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {cards.map(({ label, value, icon: Icon, href }) => (
-          <a key={href} href={href} className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/30 transition-colors group">
+          <a key={href} href={href} className="portal-card p-5 rounded-2xl group">
             <Icon size={20} className="text-gold mb-3" />
             <p className="text-2xl font-bold text-foreground">{value}</p>
             <p className="text-xs text-foreground/50 mt-1">{label}</p>

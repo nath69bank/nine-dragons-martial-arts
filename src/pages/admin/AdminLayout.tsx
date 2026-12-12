@@ -22,9 +22,14 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col lg:flex-row">
-      <aside className="lg:w-64 bg-white/[0.03] border-b lg:border-b-0 lg:border-r border-white/10 flex lg:flex-col">
-        <div className="px-6 py-5 flex items-center gap-3 border-b border-white/10">
-          <img src="/logo.jpeg" alt="" className="h-9 w-9 rounded-full object-cover border border-gold/40" />
+      <aside className="portal-sidebar lg:w-64 border-b lg:border-b-0 lg:border-r flex lg:flex-col">
+        <div className="px-6 py-5 flex items-center gap-3 border-b border-border/60">
+          <img
+            src="/logo.jpeg"
+            alt=""
+            className="h-9 w-9 rounded-full object-cover border border-gold/40"
+            style={{ filter: 'drop-shadow(0 0 8px rgba(201,161,74,0.35))' }}
+          />
           <div className="hidden lg:block">
             <p className="text-xs text-foreground/40">Admin Panel</p>
             <p className="text-sm font-semibold text-gold">Nine Dragons</p>
@@ -38,8 +43,8 @@ export default function AdminLayout() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors whitespace-nowrap
-                ${isActive ? 'bg-gold/10 text-gold' : 'text-foreground/60 hover:text-foreground hover:bg-white/5'}`
+                `portal-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm whitespace-nowrap
+                ${isActive ? 'active' : 'text-foreground/60 hover:text-foreground hover:bg-white/5'}`
               }
             >
               <Icon size={16} />
@@ -48,7 +53,7 @@ export default function AdminLayout() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex flex-col gap-1 px-3 py-4 border-t border-white/10">
+        <div className="hidden lg:flex flex-col gap-1 px-3 py-4 border-t border-border/60">
           <NavLink to="/member" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-foreground/40 hover:text-foreground/70 hover:bg-white/5 transition-colors">
             <ChevronLeft size={16} />
             Member portal
