@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Hls from 'hls.js'
 import EmberCanvas from './EmberCanvas'
+import SmokeCanvas from './SmokeCanvas'
+import AnimatedDragon from './AnimatedDragon'
 
 const HLS_URL = ''
 
@@ -44,7 +46,20 @@ export default function JoinCTA() {
       ) : (
         <>
           <div className="absolute inset-0 z-0">
+            <SmokeCanvas />
             <EmberCanvas />
+          </div>
+          <div
+            className="absolute pointer-events-none z-[1]"
+            style={{
+              width: 'min(760px, 100vw)',
+              height: 'min(760px, 100vw)',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            <AnimatedDragon className="w-full h-full" opacity={0.16} />
           </div>
           <div
             className="absolute inset-0 pointer-events-none z-[1]"

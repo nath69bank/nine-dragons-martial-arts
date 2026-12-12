@@ -1,6 +1,8 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { MapPin, Clock } from 'lucide-react'
 import EmberCanvas from './EmberCanvas'
+import SmokeCanvas from './SmokeCanvas'
+import AnimatedDragon from './AnimatedDragon'
 
 export default function Hero() {
   const { scrollY } = useScroll()
@@ -14,7 +16,25 @@ export default function Hero() {
     >
       {/* Backgrounds */}
       <div className="absolute inset-0 dragon-scales" />
+      <SmokeCanvas />
       <EmberCanvas />
+
+      {/* Looming animated dragon — ink-wash silhouette coiling behind the crest */}
+      <motion.div
+        className="absolute pointer-events-none"
+        style={{
+          width: 'min(900px, 110vw)',
+          height: 'min(900px, 110vw)',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -52%)',
+        }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 2, delay: 0.3 }}
+      >
+        <AnimatedDragon className="w-full h-full" opacity={0.22} />
+      </motion.div>
 
       {/* Central glow blob behind logo */}
       <motion.div
