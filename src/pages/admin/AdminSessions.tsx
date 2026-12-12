@@ -63,38 +63,39 @@ export default function AdminSessions() {
   if (editing) return (
     <div className="p-6 lg:p-10 max-w-2xl">
       <button onClick={() => setEditing(null)} className="mb-6 text-sm text-gold hover:underline">← Back</button>
+      <span className="portal-kicker mb-2">Admin Panel</span>
       <h1 className="text-2xl font-bold text-foreground mb-6">{isNew ? 'New Session' : 'Edit Session'}</h1>
       <div className="space-y-4">
         <input
           value={editing.title}
           onChange={e => setEditing({ ...editing, title: e.target.value })}
           placeholder="Title (e.g. Friday Sparring — June 2025)"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50"
+          className="portal-input w-full rounded-lg px-4 py-2.5"
         />
         <textarea
           value={editing.description ?? ''}
           onChange={e => setEditing({ ...editing, description: e.target.value })}
           placeholder="Short description shown on the card"
           rows={2}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50 resize-none"
+          className="portal-input w-full rounded-lg px-4 py-2.5 resize-none"
         />
         <input
           value={editing.video_url}
           onChange={e => setEditing({ ...editing, video_url: e.target.value })}
           placeholder="Video URL — YouTube (watch or embed), Vimeo, or direct .mp4"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50"
+          className="portal-input w-full rounded-lg px-4 py-2.5"
         />
         <input
           value={editing.thumbnail_url ?? ''}
           onChange={e => setEditing({ ...editing, thumbnail_url: e.target.value })}
           placeholder="Thumbnail image URL (optional — auto-extracted from YouTube if blank)"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50"
+          className="portal-input w-full rounded-lg px-4 py-2.5"
         />
         <div className="flex gap-4">
           <select
             value={editing.category}
             onChange={e => setEditing({ ...editing, category: e.target.value })}
-            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50"
+            className="portal-input flex-1 rounded-lg px-4 py-2.5"
           >
             {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -103,7 +104,7 @@ export default function AdminSessions() {
             value={editing.display_order}
             onChange={e => setEditing({ ...editing, display_order: Number(e.target.value) })}
             placeholder="Order"
-            className="w-24 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50"
+            className="portal-input w-24 rounded-lg px-4 py-2.5"
           />
         </div>
         <label className="flex items-center gap-3 cursor-pointer">
@@ -121,7 +122,7 @@ export default function AdminSessions() {
         <button
           onClick={save}
           disabled={saving || !editing.title || !editing.video_url}
-          className="flex-1 py-2 rounded-lg bg-gold text-background text-sm font-semibold disabled:opacity-50"
+          className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           {saving ? 'Saving…' : 'Save Session'}
         </button>
@@ -132,10 +133,13 @@ export default function AdminSessions() {
   return (
     <div className="p-6 lg:p-10 max-w-4xl">
       <div className="flex items-center justify-between mb-2">
-        <h1 className="text-2xl font-bold text-foreground">Session Clips</h1>
+        <div>
+          <span className="portal-kicker mb-2">Admin Panel</span>
+          <h1 className="text-2xl font-bold text-foreground">Session Clips</h1>
+        </div>
         <button
           onClick={() => { setEditing({ ...blank, display_order: sessions.length + 1 }); setIsNew(true) }}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-background text-sm font-semibold hover:bg-gold/90"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
         >
           <Plus size={15} /> Add Session
         </button>
@@ -146,7 +150,7 @@ export default function AdminSessions() {
 
       <div className="space-y-3">
         {sessions.map(s => (
-          <div key={s.id} className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+          <div key={s.id} className="portal-card flex items-center gap-4 p-4 rounded-xl">
             <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0">
               <Play size={16} className="text-gold" />
             </div>

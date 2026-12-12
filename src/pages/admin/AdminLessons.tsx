@@ -59,21 +59,22 @@ export default function AdminLessons() {
   if (editing) return (
     <div className="p-6 lg:p-10 max-w-2xl">
       <button onClick={() => setEditing(null)} className="mb-6 text-sm text-gold hover:underline">← Back</button>
+      <span className="portal-kicker mb-2">Admin Panel</span>
       <h1 className="text-2xl font-bold text-foreground mb-6">{isNew ? 'New Lesson' : 'Edit Lesson'}</h1>
       <div className="space-y-4">
         <input value={editing.title} onChange={e => setEditing({ ...editing, title: e.target.value })} placeholder="Title"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+          className="portal-input w-full rounded-lg px-4 py-2.5" />
         <textarea value={editing.description ?? ''} onChange={e => setEditing({ ...editing, description: e.target.value })} placeholder="Short description" rows={2}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50 resize-none" />
+          className="portal-input w-full rounded-lg px-4 py-2.5 resize-none" />
         <input value={editing.video_url ?? ''} onChange={e => setEditing({ ...editing, video_url: e.target.value })} placeholder="Video URL (YouTube embed, Vimeo, etc.)"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+          className="portal-input w-full rounded-lg px-4 py-2.5" />
         <select value={editing.belt_id ?? ''} onChange={e => setEditing({ ...editing, belt_id: e.target.value || null })}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50">
+          className="portal-input w-full rounded-lg px-4 py-2.5">
           <option value="">All belts</option>
           {belts.map(b => <option key={b.id} value={b.id}>{b.name} Belt</option>)}
         </select>
         <textarea value={editing.content ?? ''} onChange={e => setEditing({ ...editing, content: e.target.value })} placeholder="Lesson content / notes…" rows={8}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50 resize-none" />
+          className="portal-input w-full rounded-lg px-4 py-2.5 resize-none" />
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" checked={editing.is_published} onChange={e => setEditing({ ...editing, is_published: e.target.checked })} className="accent-gold" />
           <span className="text-sm text-foreground/70">Published (visible to members)</span>
@@ -82,7 +83,7 @@ export default function AdminLessons() {
       <div className="flex gap-3 mt-6">
         <button onClick={() => setEditing(null)} className="flex-1 py-2 rounded-lg border border-white/10 text-sm text-foreground/60">Cancel</button>
         <button onClick={save} disabled={saving || !editing.title}
-          className="flex-1 py-2 rounded-lg bg-gold text-background text-sm font-semibold disabled:opacity-50">
+          className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
           {saving ? 'Saving…' : 'Save Lesson'}
         </button>
       </div>
@@ -92,9 +93,12 @@ export default function AdminLessons() {
   return (
     <div className="p-6 lg:p-10 max-w-4xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Lessons</h1>
+        <div>
+          <span className="portal-kicker mb-2">Admin Panel</span>
+          <h1 className="text-2xl font-bold text-foreground">Lessons</h1>
+        </div>
         <button onClick={() => { setEditing(blank); setIsNew(true) }}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-background text-sm font-semibold hover:bg-gold/90">
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
           <Plus size={15} /> Add Lesson
         </button>
       </div>
@@ -103,7 +107,7 @@ export default function AdminLessons() {
 
       <div className="space-y-3">
         {lessons.map(lesson => (
-          <div key={lesson.id} className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+          <div key={lesson.id} className="portal-card flex items-center gap-4 p-4 rounded-xl">
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground">{lesson.title}</p>
               {lesson.description && <p className="text-xs text-foreground/40 truncate">{lesson.description}</p>}

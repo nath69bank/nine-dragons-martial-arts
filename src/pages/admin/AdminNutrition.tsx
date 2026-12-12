@@ -47,14 +47,15 @@ export default function AdminNutrition() {
   if (editing) return (
     <div className="p-6 lg:p-10 max-w-2xl">
       <button onClick={() => setEditing(null)} className="mb-6 text-sm text-gold hover:underline">← Back</button>
+      <span className="portal-kicker mb-2">Admin Panel</span>
       <h1 className="text-2xl font-bold text-foreground mb-6">{isNew ? 'New Guide' : 'Edit Guide'}</h1>
       <div className="space-y-4">
         <input value={editing.title} onChange={e => setEditing({ ...editing, title: e.target.value })} placeholder="Title"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+          className="portal-input w-full rounded-lg px-4 py-2.5" />
         <input value={editing.category ?? ''} onChange={e => setEditing({ ...editing, category: e.target.value })} placeholder="Category (e.g. Performance, Recovery, Weight)"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50" />
+          className="portal-input w-full rounded-lg px-4 py-2.5" />
         <textarea value={editing.content ?? ''} onChange={e => setEditing({ ...editing, content: e.target.value })} placeholder="Guide content…" rows={12}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-gold/50 resize-none" />
+          className="portal-input w-full rounded-lg px-4 py-2.5 resize-none" />
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" checked={editing.is_published} onChange={e => setEditing({ ...editing, is_published: e.target.checked })} className="accent-gold" />
           <span className="text-sm text-foreground/70">Published (visible to members)</span>
@@ -63,7 +64,7 @@ export default function AdminNutrition() {
       <div className="flex gap-3 mt-6">
         <button onClick={() => setEditing(null)} className="flex-1 py-2 rounded-lg border border-white/10 text-sm text-foreground/60">Cancel</button>
         <button onClick={save} disabled={saving || !editing.title}
-          className="flex-1 py-2 rounded-lg bg-gold text-background text-sm font-semibold disabled:opacity-50">
+          className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
           {saving ? 'Saving…' : 'Save Guide'}
         </button>
       </div>
@@ -73,9 +74,12 @@ export default function AdminNutrition() {
   return (
     <div className="p-6 lg:p-10 max-w-4xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Diet & Nutrition</h1>
+        <div>
+          <span className="portal-kicker mb-2">Admin Panel</span>
+          <h1 className="text-2xl font-bold text-foreground">Diet & Nutrition</h1>
+        </div>
         <button onClick={() => { setEditing(blank); setIsNew(true) }}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-background text-sm font-semibold hover:bg-gold/90">
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
           <Plus size={15} /> Add Guide
         </button>
       </div>
@@ -84,7 +88,7 @@ export default function AdminNutrition() {
 
       <div className="space-y-3">
         {guides.map(g => (
-          <div key={g.id} className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+          <div key={g.id} className="portal-card flex items-center gap-4 p-4 rounded-xl">
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground">{g.title}</p>
               {g.category && <p className="text-xs text-foreground/40 uppercase tracking-wider mt-0.5">{g.category}</p>}
