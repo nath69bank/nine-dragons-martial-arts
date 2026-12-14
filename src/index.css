@@ -313,3 +313,19 @@
   from { transform: scaleX(0); opacity: 0; }
   to   { transform: scaleX(1); opacity: 1; }
 }
+
+/* Web effects (14 Dec 2026). Signature: the hero name's letters turn to face the mouse (components/FollowText.tsx). */
+.follow-text { display: inline-block; perspective: 600px; }
+.ft-l {
+  display: inline-block; transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  text-shadow: 0 1px 0 #c9a14a, 0 2px 0 #a8843a, 0 3px 0 #8a6b2e, 0 4px 0 #6d5424, 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+.fx-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.fx-arrow { display: inline-block; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .fx-arrow, a:hover .fx-arrow { transform: translateX(4px); }
+[role='alert']:not(:empty) { animation: fx-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes fx-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ft-l, .fx-tilt, .fx-arrow { transition: none; transform: none !important; }
+  [role='alert'] { animation: none; }
+}

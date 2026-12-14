@@ -3,6 +3,7 @@ import { MapPin, Clock } from 'lucide-react'
 import EmberCanvas from './EmberCanvas'
 import SmokeCanvas from './SmokeCanvas'
 import AnimatedDragon from './AnimatedDragon'
+import FollowText from './FollowText'
 
 export default function Hero() {
   const { scrollY } = useScroll()
@@ -102,8 +103,9 @@ export default function Hero() {
           <h1
             className="font-bold text-white leading-none"
             style={{ fontSize: 'clamp(34px, 9vw, 104px)', letterSpacing: '-0.03em' }}
+            aria-label="Nine Dragons"
           >
-            Nine Dragons
+            <FollowText text="Nine Dragons" />
           </h1>
           <span
             className="text-[11px] font-semibold tracking-[0.45em] uppercase"
@@ -145,10 +147,10 @@ export default function Hero() {
           </button>
           <a
             href="#disciplines"
-            className="text-sm font-medium transition-colors touch-target flex items-center justify-center"
+            className="group text-sm font-medium transition-colors touch-target flex items-center justify-center"
             style={{ color: 'rgba(255,255,255,0.5)' }}
           >
-            View Classes <span style={{ color: '#c9a14a' }} className="ml-1">→</span>
+            View Classes <span style={{ color: '#c9a14a' }} className="fx-arrow ml-1" aria-hidden="true">→</span>
           </a>
         </motion.div>
 

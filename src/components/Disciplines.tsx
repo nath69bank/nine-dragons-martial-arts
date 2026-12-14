@@ -138,7 +138,8 @@ export default function Disciplines() {
 
               {/* Card */}
               <div
-                className="flex-1 gold-card rounded-2xl p-5 md:p-7 relative overflow-hidden group"
+                data-tilt
+                className="fx-tilt flex-1 gold-card rounded-2xl p-5 md:p-7 relative overflow-hidden group"
                 style={{ marginTop: 2 }}
               >
                 <div className="absolute inset-0 dragon-scales opacity-20 pointer-events-none" />
